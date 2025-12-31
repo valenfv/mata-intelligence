@@ -35,6 +35,11 @@ SUPABASE_SERVICE_ROLE_KEY=your_service_role_key  # Recommended for server-side (
 OPENAI_API_KEY=your_openai_api_key
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token
 PORT=3000
+
+# Telegram Webhook (for production)
+# Set this to your production URL + /telegram/webhook
+# Example: https://your-app.vercel.app/telegram/webhook
+TELEGRAM_WEBHOOK_URL=https://your-production-url.com/telegram/webhook
 ```
 
 **Important:** For server-side operations, use `SUPABASE_SERVICE_ROLE_KEY` instead of `SUPABASE_ANON_KEY`. The service role key bypasses Row Level Security (RLS) policies, which is necessary for server-side operations. You can find your service role key in your Supabase dashboard under Settings → API → service_role key (keep this secret!).
@@ -139,5 +144,21 @@ The API can be integrated with a Telegram bot for easy access via chat.
 To set up the Telegram bot:
 1. Get your bot token from [@BotFather](https://t.me/botfather) on Telegram
 2. Add it to your `.env` file as `TELEGRAM_BOT_TOKEN`
-3. The bot will use the same conversation endpoint to process messages
+3. Start the server - the bot will automatically connect when the server starts
+4. The bot will use the same conversation endpoint to process messages
+
+**Webhook vs Polling:**
+- **Development**: Uses polling (automatically detects `NODE_ENV !== 'production'`)
+- **Production**: Uses webhooks (requires `TELEGRAM_WEBHOOK_URL` environment variable)
+  - Set `TELEGRAM_WEBHOOK_URL` to your production URL + `/telegram/webhook`
+  - Example: `https://your-app.vercel.app/telegram/webhook`
+  - The bot will automatically configure the webhook on startup
+  - If webhook setup fails, it falls back to polling mode
+
+**Bot Commands:**
+- `/start` - Start the bot and see welcome message
+- `/help` - Show help and available commands
+- `/clear` - Clear conversation history
+
+The bot maintains conversation context per user, so you can have natural conversations about lots. All responses are formatted in Markdown for better readability.
 

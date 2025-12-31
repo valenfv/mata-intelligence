@@ -17,6 +17,9 @@ async function createApp(): Promise<express.Express> {
   // Enable CORS
   app.enableCors();
   
+  // Parse JSON bodies (needed for Telegram webhooks)
+  expressApp.use(express.json());
+  
   // Serve static files from public directory
   // In development: from project root, in production: from dist folder
   const publicPath = process.env.NODE_ENV === 'production' 

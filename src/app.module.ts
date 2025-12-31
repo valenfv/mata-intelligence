@@ -5,6 +5,8 @@ import { ConversationService } from './conversation/conversation.service';
 import { SupabaseService } from './supabase/supabase.service';
 import { OpenAIService } from './openai/openai.service';
 import { LotToolsService } from './tools/lot-tools.service';
+import { TelegramService } from './telegram/telegram.service';
+import { TelegramController } from './telegram/telegram.controller';
 
 @Module({
   imports: [
@@ -13,8 +15,8 @@ import { LotToolsService } from './tools/lot-tools.service';
       envFilePath: '.env',
     }),
   ],
-  controllers: [ConversationController],
-  providers: [ConversationService, SupabaseService, OpenAIService, LotToolsService],
+  controllers: [ConversationController, TelegramController],
+  providers: [ConversationService, SupabaseService, OpenAIService, LotToolsService, TelegramService],
 })
 export class AppModule {}
 
